@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Navbar from "./ui/navbar";
 import Banner from "./ui/home/banner";
 import About from "./ui/home/about";
@@ -13,7 +12,6 @@ export default function Home() {
       <About />
       <Projects />
       <Footer />
-      
     </div>
   );
 }
