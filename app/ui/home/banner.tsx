@@ -17,7 +17,7 @@ const Banner: React.FC = () => {
             </div>
             <div className="xl:flex-3 ">
                 <Image
-                    src="/banner-img.png" 
+                    src="/banner-img.jpeg" 
                     alt="Banner Image"
                     width={400}
                     height={100}
