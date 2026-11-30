@@ -1,0 +1,166 @@
+.hero {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+.hero {
+  padding:105px 0 92px;
+  position:relative;
+  overflow:hidden;
+}
+main:before {
+  content:"";
+  position:absolute;
+  width:100vw;
+  height:100%;
+  background:radial-gradient(circle,transparent,#1d6b5140,transparent 68%);
+  pointer-events:none;
+}
+body.light main:before{
+  background:radial-gradient(circle,transparent, #3bbd8b25,transparent 68%);
+}
+
+
+.banner-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-direction: column;
+}
+.banner-wrapper > div:first-child {
+    flex: 1;
+}
+.banner-content{
+    position: relative;
+    height: 5rem;
+}
+.banner-content h1{
+    position: absolute;
+    width: 100%;
+}
+.banner-content h1:first-child{
+    color: var(--muted) ;
+    -webkit-text-stroke: 0.15px var(--text);
+    
+}
+.banner-content h1:nth-child(2){
+    color: var(--text-stroke-color);
+    animation: animate 4s ease-in-out infinite;
+}
+
+.banner-image {
+    border-radius: 12px;
+    height: auto;
+}
+.sm {
+  display: none;
+}
+.lg {
+  display: block;
+}
+
+@media screen and (max-width: 380px){
+    .banner-content h1:first-child{
+        -webkit-text-stroke: 0.25px var(--text-stroke-color);
+    }
+    
+}
+
+@keyframes animate {
+     0%, 100% {
+        clip-path: polygon(0 45%, 15% 44%, 32% 50%, 54% 60%, 70% 61%, 84% 59%, 100% 52%, 100% 100%, 0 100%);
+  }
+  50% {
+    clip-path: polygon(0 60%, 15% 65%, 32% 70%, 54% 75%,70% 70%, 84% 65%, 100% 60%, 100% 100%, 0 100%);
+  }
+}
+
+/* Animating the skill text */
+.animate-text{
+    min-height: 4rem;
+}
+
+.skills {
+    display: inline-block;
+    width: 8ch;               /* number of characters */
+    vertical-align: bottom;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: typing 2s steps(33) both;  /* one step per character */
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to   { width: 8ch; }
+}
+
+@media screen and (max-width: 1120px) {
+    .hero{
+        padding: 2rem 1.7rem;
+    }
+}
+
+@media screen and (max-width:950px) {
+  .banner-wrapper {
+    align-items: normal;
+  }
+  .banner-wrapper > div:first-child {
+    flex: 70%;
+  }
+  .banner-wrapper > div:nth-child(2) {
+    flex: 30%;
+  }
+   .lg {
+    width: 20rem !important;
+    height: auto;
+    vertical-align: bottom;
+  }
+  .lg img{
+    object-fit: contain;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero .lg {
+    height: 20rem;
+    width: auto;
+  }
+
+  .banner-content h1 {
+    height: 2rem;
+    font-size: 2rem;
+   }
+  .animate-text {
+    font-size: 2rem;
+    margin-top: 0;
+  }
+  .banner-wrapper {
+    gap: 1rem;
+  }
+}
+@media screen and (max-width:600px) {
+  .sm {
+    display: block;
+    margin: 0 auto;
+  }
+  .sm img {
+    height: 20rem;
+    width: auto;
+  }
+  .lg {
+    display: none;
+  }
+  .banner-content h1 {
+    height: 2rem;
+    font-size: 2rem;
+   }
+  .animate-text {
+    font-size: 2rem;
+    margin-top: 0;
+  }
+
+}
+  
