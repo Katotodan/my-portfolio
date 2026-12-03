@@ -1,0 +1,120 @@
+.cycle {
+  --dur: 9s;                 /* full loop; each step gets dur / 3 */
+  --accent: #6ee7b7;         /* swap for your brand color */
+  --card: rgba(255, 255, 255, 0.04);
+  --line: rgba(255, 255, 255, 0.12);
+  padding: 0 1rem;
+  text-align: center;
+}
+.animation-container {
+    background-image: radial-gradient(circle,#1d6b5140,transparent 68%);
+
+}
+.cycle-title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0; }
+.cycle-sub   { opacity: .65; margin: .5rem 0 3rem; }
+
+/* ---- steps ---- */
+.cycle-track {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  position: relative;
+}
+.cycle-step {
+  position: relative;
+  padding: 2rem 1.25rem 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  animation: stepActive var(--dur) ease-in-out infinite;
+  animation-delay: calc(var(--i) * var(--dur) / 3);
+}
+.cycle-step h3 { margin: .5rem 0 .4rem; font-size: 1.25rem; }
+.cycle-step p  { margin: 0; opacity: .7; font-size: .95rem; line-height: 1.5; }
+
+.cycle-icon {
+  display: grid; place-items: center;
+  width: 64px; height: 64px; margin: 0 auto;
+  font-size: 1.8rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  animation: iconPop var(--dur) ease-in-out infinite;
+  animation-delay: calc(var(--i) * var(--dur) / 3);
+}
+.cycle-num {
+  position: absolute; top: 12px; left: 14px;
+  font-size: .8rem; opacity: .45;
+}
+
+/* arrow between cards (desktop) */
+.cycle-step:not(:last-child)::after {
+  content: '→';
+  position: absolute; right: -1.9rem; top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem; color: var(--accent);
+  animation: arrowNudge calc(var(--dur) / 3) ease-in-out infinite;
+}
+
+/* ---- return line: Review back to Learn ---- */
+.cycle-return {
+  position: relative;
+  height: 48px; margin-top: 1rem;
+}
+.cycle-return svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.cycle-return path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+  vector-effect: non-scaling-stroke;
+  animation: flow 1.2s linear infinite;
+}
+.cycle-arrow {
+  position: absolute; left: 16.67%; top: 0;
+  transform: translateX(-50%);
+  font-size: .8rem; color: var(--accent);
+}
+.cycle-repeat {
+  position: absolute; left: 50%; bottom: -4px;
+  transform: translateX(-50%);
+  padding: 0 .75rem;
+  background: var(--page-bg, #0b0f14); /* match your page background */
+  font-size: .85rem; color: var(--accent);
+}
+
+/* ---- keyframes ---- */
+@keyframes stepActive {
+  0%, 33%   { border-color: var(--accent); background: rgba(110, 231, 183, .10);
+              transform: translateY(-6px); box-shadow: 0 12px 30px rgba(110, 231, 183, .15); }
+  38%, 100% { border-color: var(--line); background: var(--card);
+              transform: none; box-shadow: none; }
+}
+@keyframes iconPop {
+  0%, 33%   { transform: scale(1.12); border-color: var(--accent); }
+  38%, 100% { transform: scale(1);    border-color: var(--line); }
+}
+@keyframes arrowNudge {
+  0%, 100% { transform: translateY(-50%) translateX(0); }
+  50%      { transform: translateY(-50%) translateX(6px); }
+}
+@keyframes flow { to { stroke-dashoffset: -28; } }
+
+/* ---- mobile: stack vertically ---- */
+@media (max-width: 720px) {
+  .cycle-track { grid-template-columns: 1fr; gap: 2rem; }
+  .cycle-step:not(:last-child)::after {
+    content: '↓'; right: auto; left: 50%; top: auto; bottom: -1.9rem;
+    transform: translateX(-50%);
+    animation: none;
+  }
+  .cycle-return { display: none; }
+  .cycle-sub::after { content: ' ↻'; color: var(--accent); }
+}
+
+/* ---- accessibility ---- */
+@media (prefers-reduced-motion: reduce) {
+  .cycle-step, .cycle-icon, .cycle-return path,
+  .cycle-step::after { animation: none; }
+}

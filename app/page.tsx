@@ -4,6 +4,7 @@ import Experience from "./ui/home/experience";
 import Projects from "./ui/home/projects";
 import Footer from "./ui/home/footer";
 import Technology from "./ui/home/technology";
+import Cycle from "./ui/home/Cycle/cycle";
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Banner />
+        <Cycle />
         <Experience />
         <Projects />
         <Technology />
